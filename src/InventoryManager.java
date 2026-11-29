@@ -49,7 +49,7 @@ public class InventoryManager {
             if (parent != null) {
                 Files.createDirectories(parent);
             }
-            // Overwrite on save rather than appending so toggled statuses stay accurate.
+            // Overwrite on save rather than appending so status changes stay accurate.
             try (BufferedWriter writer = Files.newBufferedWriter(storagePath, StandardCharsets.UTF_8)) {
                 writer.write("id,name,status");
                 writer.newLine();
@@ -88,6 +88,28 @@ public class InventoryManager {
         }
         String newStatus = target.toggleCheckOut();
         return "Updated " + target.getId() + " (" + target.getName() + ") -> " + newStatus + ".";
+    }
+
+    public List<Equipment> searchByName(String keyword) {
+        String query = keyword == null ? "" : keyword.trim().toLowerCase(Locale.ROOT);
+        List<Equipment> matches = new ArrayList<>();
+        for (Equipment item : items) {
+            if (query.isEmpty() || item.getName().toLowerCase(Locale.ROOT).contains(query)) {
+                matches.add(item);
+            }
+        }
+        return matches;
+    }
+
+    public List<Equipment> filterByAvailability(boolean onlyAvailable) {
+        List<Equipment> matches = new ArrayList<>();
+        for (Equipment item : items) {
+            // Checked-out items have isCheckedOut() == true; available items have isCheckedOut() == false.
+            if (item.isCheckedOut() != onlyAvailable) {
+                matches.add(item);
+            }
+        }
+        return matches;
     }
 
     public Equipment findById(String id) {

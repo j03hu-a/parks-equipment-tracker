@@ -33,12 +33,15 @@ public class Main {
                         System.out.println(manager.toggleEquipmentStatus(toggleId));
                         break;
                     case "4":
+                        handleFilterMenu(scanner, manager);
+                        break;
+                    case "5":
                         manager.saveToFile();
                         System.out.println("Inventory saved to " + DEFAULT_CSV_PATH + ". Goodbye!");
                         running = false;
                         break;
                     default:
-                        System.out.println("Invalid option. Please enter a number from 1 to 4.");
+                        System.out.println("Invalid option. Please enter a number from 1 to 5.");
                         break;
                 }
             }
@@ -51,8 +54,32 @@ public class Main {
         System.out.println("1. View equipment status dashboard");
         System.out.println("2. Add new equipment");
         System.out.println("3. Check out / return equipment");
-        System.out.println("4. Save and exit");
+        System.out.println("4. Search or filter equipment");
+        System.out.println("5. Save and exit");
         System.out.print("Choose an option: ");
+    }
+
+    private static void handleFilterMenu(Scanner scanner, InventoryManager manager) {
+        System.out.println("Filter by: (A)vailable, (C)hecked Out, or (K)eyword search?");
+        System.out.print("Choose A, C, or K: ");
+        String mode = scanner.nextLine().trim().toUpperCase();
+
+        switch (mode) {
+            case "A":
+                printEquipmentTable("Available Equipment", manager.filterByAvailability(true));
+                break;
+            case "C":
+                printEquipmentTable("Checked-Out Equipment", manager.filterByAvailability(false));
+                break;
+            case "K":
+                System.out.print("Enter keyword: ");
+                String keyword = scanner.nextLine();
+                printEquipmentTable("Search Results for '" + keyword.trim() + "'", manager.searchByName(keyword));
+                break;
+            default:
+                System.out.println("Filter cancelled. Returning to main menu.");
+                break;
+        }
     }
 
     private static void printEquipmentTable(String title, List<Equipment> items) {
