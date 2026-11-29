@@ -1,28 +1,37 @@
-# Parks & Recreation Equipment Check-Out Tool
+# Parks Equipment Tracker
 
-A lightweight, console-driven Java application designed to help parks and recreation staff track, log, and manage shared equipment inventory in real time.
+A terminal-based Java inventory tracker for parks and recreation staff to view equipment availability, add items, check equipment in and out, search or filter inventory, and persist state to `data/inventory.csv`.
 
-## Project Goal
-Traditional community recreation programs often rely on chunky spreadsheets that make tracking shared instruments difficult. This tool replaces manual spreadsheets with a streamlined inventory system that tracks item availability and check-out statuses efficiently.
+## Architecture
 
-## MVP Scope
-* **Item Management:** Add new equipment items to the local inventory with unique IDs and names.
-* **Status Tracking:** Toggle item availability between *Available* and *Checked Out*.
-* **Dashboard View:** Display a clean table of all current inventory items and their statuses.
-* **Data Persistence:** Automatically save and load inventory data using a local CSV file.
+See `docs/architecture.md` for the component and data-flow diagram connecting `Main`, `InventoryManager`, `Equipment`, and `data/inventory.csv`.
 
-## Tech Stack
-* **Language:** Java
-* **Libraries/Tools:** Standard Java libraries (`java.util.*`, `java.io.*`)
-* **Data Storage:** Local CSV file
+## Project Structure
 
-## Future Plans
-* **Phase 2:** Implement user roles (Staff vs. Admin) to restrict permissions.
-* **Phase 3:** Add check-out history logs tracking borrower info and due dates.
-* **Phase 4:** Build a graphical user interface (GUI) or web wrapper.
+- `src/Equipment.java` — Model class for equipment items, status formatting, and CSV serialization.
+- `src/InventoryManager.java` — Manages equipment records, validation, search/filtering, and CSV load/save.
+- `src/Main.java` — Console menu loop and formatted table output.
+- `test/InventoryManagerTest.java` — Basic verification test for adding and toggling equipment.
+- `data/inventory.csv` — Persistent inventory store (`id,name,status`).
+- `docs/architecture.md` — System architecture diagram.
 
-## Repository Structure
-├── src/
-├── Eisenhower-Matrix.png
-├── README.md
-└── system-diagram.png
+## How to Compile and Run
+
+From the project root (`parks-equipment-tracker`), compile and run with:
+
+    javac -d out src/*.java test/*.java
+    java -cp out InventoryManagerTest
+    java -cp out Main
+
+## Features
+
+- **Dashboard view (Option 1):** Displays equipment ID, item name, and current availability status.
+- **Add equipment (Option 2):** Adds new items with uppercase ID normalization, blank checks, and duplicate-ID protection.
+- **Check out / return (Option 3):** Toggles availability status for a given equipment ID.
+- **Search & filter (Option 4):** Filters by **(A)vailable**, **(C)hecked Out**, or case-insensitive **(K)eyword** search.
+- **Save & exit (Option 5):** Writes updated records to `data/inventory.csv`.
+
+## Git Workflow
+
+- `main` holds the tested MVP and merged feature updates.
+- `feature/search-filter` was used to develop search and availability filtering before merging into `main`.
