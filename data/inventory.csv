@@ -1,3 +1,4 @@
 id,name,status
-EQ01,Basketball,AVAILABLE
+EQ01,Basketball,CHECKED_OUT
 EQ02,Soccer Ball,CHECKED_OUT
+EQ03,Hula Hoop,AVAILABLE
